@@ -143,7 +143,7 @@ def create_app(settings=None):
         if (
             request.url.path != "/mcp"
             and request.method not in ("GET", "HEAD", "OPTIONS")
-            and request.headers.get("origin") not in (None, settings.public_origin)
+            and not settings.allowed_origin(request.url.hostname, request.headers.get("origin"), settings.public_origin)
         ):
             return Response("Origin rejected", status_code=403)
         resp = await call_next(request)

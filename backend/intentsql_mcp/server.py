@@ -164,9 +164,10 @@ def install(app, cfg, store, auth, admin):
             hosts = {audience.hostname} if audience.hostname else set()
             if cfg.app_env != "production":
                 hosts.update(["localhost", "127.0.0.1", "::1", "testserver"])
-            if r.url.hostname not in hosts or (
-                "origin" in r.headers
-                and r.headers["origin"] != (cfg.mcp_origin or cfg.public_origin)
+            if cfg.render_host(r.url.hostname):
+                hosts.add(r.url.hostname)
+            if r.url.hostname not in hosts or not cfg.allowed_origin(
+                r.url.hostname, r.headers.get("origin"), cfg.mcp_origin or cfg.public_origin
             ):
                 return await Response(status_code=403)(scope, receive, send)
             try:

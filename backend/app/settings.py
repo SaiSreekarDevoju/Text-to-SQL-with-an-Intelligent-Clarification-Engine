@@ -54,6 +54,18 @@ class Settings(BaseSettings):
     secure_cookies: bool = False
     public_origin: str = "http://localhost:8000"
 
+    render_external_hostname: str = ""
+
+    def render_host(self, host):
+        return host == self.render_external_hostname == "intentsql.onrender.com"
+
+    def allowed_origin(self, host, origin, primary):
+        if origin is None:
+            return True
+        if self.render_host(host):
+            return origin == "https://" + host
+        return origin == primary
+
     @model_validator(mode="after")
     def safe(self):
         if self.app_env == "production":
