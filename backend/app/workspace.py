@@ -290,15 +290,27 @@ def routes(app, cfg, store, auth, admin):
             )
         } | {"result": store().unseal(j["result"])}
 
+    @app.get("/api/registration-options")
+    def registration_options():
+        return {
+            "email": not cfg.mail_disabled,
+            "required": cfg.app_env == "production" and not cfg.mail_disabled,
+            "enabled": not cfg.mail_disabled or cfg.render_host(cfg.render_external_hostname),
+        }
+
     @app.post("/api/register")
     def register(body: Signup, request: Request):
-        if cfg.mail_disabled:
-            raise HTTPException(
-                503,
-                "Self-registration requires configured email. Ask your administrator for access.",
-            )
-        if cfg.app_env == "production" and not body.email:
-            raise HTTPException(403, "Local demo registration only")
+        options = registration_options()
+        if not options["enabled"]:
+            raise HTTPException(403, "Registration is disabled on this server.")
+        if options["required"] and not body.email:
+            raise HTTPException(422, "Enter an email address for verification.")
+        if cfg.mail_disabled and body.email:
+            raise HTTPException(422, "Refresh the page and register with a username only.")
+        if body.username.casefold() in {
+            cfg.admin_username.casefold(), cfg.operator_username.casefold()
+        }:
+            raise HTTPException(409, "Choose another username.")
         throttle(store(), "register:" + request.client.host)
         w = uid()
         user_id = uid()
@@ -330,7 +342,7 @@ def routes(app, cfg, store, auth, admin):
             raise HTTPException(409, "Registration unavailable")
         if body.email:
             issue(store(), cfg, user_id, "verify-email", body.email)
-        return {"ok": True}
+        return {"ok": True, "verification_required": bool(body.email)}
 
     @app.get("/api/workspace")
     def info(u=Depends(auth)):

@@ -326,6 +326,18 @@ export function Auth({ mode }: { mode: string }) {
     login = mode === "login",
     invite = mode === "accept-invitation",
     recover = ["forgot-password", "account-recovery"].includes(mode);
+  const [options, configure] = useState<{
+    email: boolean;
+    required: boolean;
+    enabled: boolean;
+  } | null>(null);
+  useEffect(() => {
+    if (signup || login || recover) {
+      api("registration-options").then(configure).catch(() => {
+        if (!login) notice("Could not load account settings. Refresh to retry.");
+      });
+    }
+  }, [signup, login, recover]);
   const label = signup
     ? "Create workspace"
     : login
@@ -341,8 +353,8 @@ export function Auth({ mode }: { mode: string }) {
     try {
       if (signup) {
         if (!data.email) delete data.email;
-        await api("register", data);
-        if (data.email) {
+        const created = await api("register", data);
+        if (created.verification_required) {
           notice("Check your email for a verification link.");
           return;
         }
@@ -396,10 +408,15 @@ export function Auth({ mode }: { mode: string }) {
               />
             </label>
           )}
-          {(signup || recover) && (
+          {signup && options && !options.email && options.enabled && (
+            <p>Use your username to sign in. Save your password securely because email recovery is unavailable.</p>
+          )}
+          {signup && options && !options.enabled && <p>Registration is disabled on this server.</p>}
+          {recover && options && !options.email && <p>Email recovery is unavailable on this server.</p>}
+          {(signup || recover) && options?.email && (
             <label>
-              Email {signup && "· optional for local demos"}
-              <input name="email" type="email" required={recover} />
+              Email {signup && !options.required && "· optional"}
+              <input name="email" type="email" required={recover || options.required} />
             </label>
           )}
           {!recover && mode !== "verify-email" && (
@@ -429,12 +446,12 @@ export function Auth({ mode }: { mode: string }) {
               <input name="code" maxLength={6} inputMode="numeric" />
             </label>
           )}
-          <button className="primary" disabled={busy}>
+          <button className="primary" disabled={busy || (signup && !options?.enabled) || (recover && !options?.email)}>
             {busy ? "Working…" : label}
           </button>
           <div role="status">{msg}</div>
         </form>
-        {login && <a href="/forgot-password">Forgot password?</a>}
+        {login && options?.email && <a href="/forgot-password">Forgot password?</a>}
         <p>
           <a href={login ? "/signup" : "/login"}>
             {login ? "Create an account" : "Return to sign in"} →
