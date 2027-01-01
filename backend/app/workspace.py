@@ -728,8 +728,18 @@ def routes(app, cfg, store, auth, admin):
                 raise HTTPException(
                     422, "No confident suggestion. Try a more specific measure."
                 )
+            from .synthetic import suggest_question
+
+            metric = matches[0]
+            suggestion = "What is the " + metric + "?"
+            provider = "metric-tfidf"
+            if cfg.render_host(cfg.render_external_hostname):
+                text = suggest_question(metric)
+                if text and predict(text, business_metrics(b.source))[:1] == [metric]:
+                    suggestion, provider = text, "Qwen3.5-2B"
             return dict(
-                question="What is the " + matches[0] + "?",
+                provider=provider,
+                question=suggestion,
                 milliseconds=round(1000 * (time.monotonic() - start), 2),
             )
         tables = industries[b.source].split()

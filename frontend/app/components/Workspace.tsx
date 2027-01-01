@@ -577,7 +577,7 @@ function Workspace({ u }: { u: User }) {
                                   });
                                   write(x.question);
                                   notice(
-                                    "Review AI suggestion before running · " +
+                                    "Review suggestion before running · " + (x.provider || "AI") + " · " +
                                       Math.round(x.milliseconds) +
                                       " ms",
                                   );
