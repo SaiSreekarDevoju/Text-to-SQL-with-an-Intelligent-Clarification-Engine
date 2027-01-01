@@ -1,0 +1,3 @@
+{"uri": "intentsql://databases/retail/schema", "grant": "retail", "allowed": true}
+{"uri": "intentsql://databases/banking/schema", "grant": "retail", "allowed": false}
+{"uri": "intentsql://workspaces/foreign/metrics", "grant": "retail", "allowed": false}

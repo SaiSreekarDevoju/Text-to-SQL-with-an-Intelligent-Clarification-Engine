@@ -1,0 +1,163 @@
+{
+  "id": "DEMO-003",
+  "industry": "ecommerce",
+  "tables": {
+    "customers": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "region": "TEXT",
+        "channel": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "categories": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "category": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "products": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "categories_id": "INTEGER NOT NULL REFERENCES \"categories\"(id)",
+        "unit_price": "INTEGER",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {
+        "categories_id": "categories"
+      }
+    },
+    "orders": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "customers_id": "INTEGER NOT NULL REFERENCES \"customers\"(id)",
+        "region": "TEXT",
+        "order_total": "INTEGER",
+        "delivered": "INTEGER"
+      },
+      "relationships": {
+        "customers_id": "customers"
+      }
+    },
+    "order_items": {
+      "rows": 6000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "orders_id": "INTEGER NOT NULL REFERENCES \"orders\"(id)",
+        "products_id": "INTEGER NOT NULL REFERENCES \"products\"(id)",
+        "units": "INTEGER",
+        "line_total": "INTEGER"
+      },
+      "relationships": {
+        "orders_id": "orders",
+        "products_id": "products"
+      }
+    },
+    "payments": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "orders_id": "INTEGER NOT NULL REFERENCES \"orders\"(id)",
+        "paid": "INTEGER"
+      },
+      "relationships": {
+        "orders_id": "orders"
+      }
+    },
+    "shipments": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "orders_id": "INTEGER NOT NULL REFERENCES \"orders\"(id)",
+        "transit_days": "INTEGER"
+      },
+      "relationships": {
+        "orders_id": "orders"
+      }
+    },
+    "returns": {
+      "rows": 160,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "order_items_id": "INTEGER NOT NULL REFERENCES \"order_items\"(id)",
+        "reason": "TEXT"
+      },
+      "relationships": {
+        "order_items_id": "order_items"
+      }
+    },
+    "refunds": {
+      "rows": 160,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "returns_id": "INTEGER NOT NULL REFERENCES \"returns\"(id)",
+        "refunded": "INTEGER"
+      },
+      "relationships": {
+        "returns_id": "returns"
+      }
+    },
+    "reviews": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "products_id": "INTEGER NOT NULL REFERENCES \"products\"(id)",
+        "customers_id": "INTEGER NOT NULL REFERENCES \"customers\"(id)",
+        "stars": "INTEGER"
+      },
+      "relationships": {
+        "products_id": "products",
+        "customers_id": "customers"
+      }
+    },
+    "carts": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "customers_id": "INTEGER NOT NULL REFERENCES \"customers\"(id)",
+        "converted": "INTEGER"
+      },
+      "relationships": {
+        "customers_id": "customers"
+      }
+    }
+  },
+  "metrics": {
+    "average order value": {
+      "table": "orders",
+      "op": "avg",
+      "column": "order_total"
+    },
+    "gross revenue": {
+      "table": "orders",
+      "op": "sum",
+      "column": "order_total"
+    },
+    "conversion rate": {
+      "table": "carts",
+      "op": "percent",
+      "column": "converted"
+    },
+    "delivery rate": {
+      "table": "orders",
+      "op": "percent",
+      "column": "delivered"
+    }
+  },
+  "seed": 823
+}

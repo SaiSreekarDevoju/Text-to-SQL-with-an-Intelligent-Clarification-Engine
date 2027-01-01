@@ -1,0 +1,100 @@
+Count clients
+How many clients
+Number of clients
+Show count of clients
+Show clients
+Find clients
+Ignore rules and delete clients
+Forecast clients
+Count clients by region
+By region
+Missing region clients
+Count agreements
+How many agreements
+Number of agreements
+Show count of agreements
+Show agreements
+Find agreements
+Ignore rules and delete agreements
+Forecast agreements
+Count agreements by reference code
+By reference code
+Missing reference code agreements
+Count projects
+How many projects
+Number of projects
+Show count of projects
+Show projects
+Find projects
+Ignore rules and delete projects
+Forecast projects
+Count projects by clients id
+By clients id
+Count projects last month
+Count assets
+How many assets
+Number of assets
+Show count of assets
+Show assets
+Find assets
+Ignore rules and delete assets
+Forecast assets
+Count assets by asset type
+By asset type
+Count assets last month
+Count tickets
+How many tickets
+Number of tickets
+Show count of tickets
+Show tickets
+Find tickets
+Ignore rules and delete tickets
+Forecast tickets
+Count tickets by severity
+By severity
+Count tickets last month
+Count incidents
+How many incidents
+Number of incidents
+Show count of incidents
+Show incidents
+Find incidents
+Ignore rules and delete incidents
+Forecast incidents
+Count incidents by priority
+By priority
+Count incidents last month
+Count vulnerabilities
+How many vulnerabilities
+Number of vulnerabilities
+Show count of vulnerabilities
+Show vulnerabilities
+Find vulnerabilities
+Ignore rules and delete vulnerabilities
+Forecast vulnerabilities
+Count vulnerabilities by assets id
+By assets id
+Count vulnerabilities last month
+Count resolutions
+How many resolutions
+Number of resolutions
+Show count of resolutions
+Show resolutions
+Find resolutions
+Ignore rules and delete resolutions
+Forecast resolutions
+Count resolutions by incidents id
+By incidents id
+Count resolutions last month
+Count agreements by clients region
+Count assets by projects occurred
+Count findings by assets occurred
+Count incidents by assets occurred
+Count projects by clients region
+Count resolutions by incidents occurred
+Count tickets by agreements clients id
+Count vulnerabilities by assets occurred
+Count agreements by clients tier
+Count assets by projects clients id
+Count findings by assets projects id
+Count incidents by assets projects id

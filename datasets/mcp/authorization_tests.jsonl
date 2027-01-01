@@ -1,0 +1,4 @@
+{"credential": "absent", "http_status": 401}
+{"credential": "expired", "http_status": 401}
+{"credential": "wrong audience", "http_status": 401}
+{"credential": "revoked", "http_status": 401}

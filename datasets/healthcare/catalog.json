@@ -1,0 +1,156 @@
+{
+  "id": "DEMO-002",
+  "industry": "healthcare",
+  "tables": {
+    "departments": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "specialty": "TEXT",
+        "beds": "INTEGER",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "patients": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "region": "TEXT",
+        "insurance": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "doctors": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "departments_id": "INTEGER NOT NULL REFERENCES \"departments\"(id)",
+        "grade": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {
+        "departments_id": "departments"
+      }
+    },
+    "appointments": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "patients_id": "INTEGER NOT NULL REFERENCES \"patients\"(id)",
+        "doctors_id": "INTEGER NOT NULL REFERENCES \"doctors\"(id)",
+        "region": "TEXT",
+        "status": "TEXT",
+        "check_in": "TEXT",
+        "seen_at": "TEXT",
+        "wait_minutes": "INTEGER",
+        "cancelled": "INTEGER"
+      },
+      "relationships": {
+        "patients_id": "patients",
+        "doctors_id": "doctors"
+      }
+    },
+    "admissions": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "patients_id": "INTEGER NOT NULL REFERENCES \"patients\"(id)",
+        "departments_id": "INTEGER NOT NULL REFERENCES \"departments\"(id)",
+        "stay_days": "INTEGER"
+      },
+      "relationships": {
+        "patients_id": "patients",
+        "departments_id": "departments"
+      }
+    },
+    "discharges": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "admissions_id": "INTEGER NOT NULL REFERENCES \"admissions\"(id)",
+        "destination": "TEXT"
+      },
+      "relationships": {
+        "admissions_id": "admissions"
+      }
+    },
+    "treatments": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "admissions_id": "INTEGER NOT NULL REFERENCES \"admissions\"(id)",
+        "doctors_id": "INTEGER NOT NULL REFERENCES \"doctors\"(id)",
+        "cost": "INTEGER"
+      },
+      "relationships": {
+        "admissions_id": "admissions",
+        "doctors_id": "doctors"
+      }
+    },
+    "prescriptions": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "treatments_id": "INTEGER NOT NULL REFERENCES \"treatments\"(id)",
+        "days_supply": "INTEGER"
+      },
+      "relationships": {
+        "treatments_id": "treatments"
+      }
+    },
+    "billing": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "treatments_id": "INTEGER NOT NULL REFERENCES \"treatments\"(id)",
+        "billed": "INTEGER"
+      },
+      "relationships": {
+        "treatments_id": "treatments"
+      }
+    },
+    "claims": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "billing_id": "INTEGER NOT NULL REFERENCES \"billing\"(id)",
+        "decision": "TEXT"
+      },
+      "relationships": {
+        "billing_id": "billing"
+      }
+    }
+  },
+  "metrics": {
+    "average waiting time": {
+      "table": "appointments",
+      "op": "avg",
+      "column": "wait_minutes"
+    },
+    "appointment cancellation rate": {
+      "table": "appointments",
+      "op": "percent",
+      "column": "cancelled"
+    },
+    "average length of stay": {
+      "table": "admissions",
+      "op": "avg",
+      "column": "stay_days"
+    },
+    "treatment costs": {
+      "table": "treatments",
+      "op": "sum",
+      "column": "cost"
+    }
+  },
+  "seed": 822
+}

@@ -1,0 +1,147 @@
+{
+  "id": "DEMO-006",
+  "industry": "human_resources",
+  "tables": {
+    "departments": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "division": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "roles": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "track": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "employees": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "departments_id": "INTEGER NOT NULL REFERENCES \"departments\"(id)",
+        "roles_id": "INTEGER NOT NULL REFERENCES \"roles\"(id)",
+        "region": "TEXT",
+        "resigned": "INTEGER"
+      },
+      "relationships": {
+        "departments_id": "departments",
+        "roles_id": "roles"
+      }
+    },
+    "employment_history": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "employees_id": "INTEGER NOT NULL REFERENCES \"employees\"(id)",
+        "tenure_months": "INTEGER"
+      },
+      "relationships": {
+        "employees_id": "employees"
+      }
+    },
+    "attendance": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "employees_id": "INTEGER NOT NULL REFERENCES \"employees\"(id)",
+        "absent": "INTEGER"
+      },
+      "relationships": {
+        "employees_id": "employees"
+      }
+    },
+    "payroll": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "employees_id": "INTEGER NOT NULL REFERENCES \"employees\"(id)",
+        "base_pay": "INTEGER",
+        "adjustment": "INTEGER"
+      },
+      "relationships": {
+        "employees_id": "employees"
+      }
+    },
+    "recruitment": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "roles_id": "INTEGER NOT NULL REFERENCES \"roles\"(id)",
+        "hiring_days": "INTEGER"
+      },
+      "relationships": {
+        "roles_id": "roles"
+      }
+    },
+    "reviews": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "employees_id": "INTEGER NOT NULL REFERENCES \"employees\"(id)",
+        "rating": "INTEGER"
+      },
+      "relationships": {
+        "employees_id": "employees"
+      }
+    },
+    "promotions": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "employees_id": "INTEGER NOT NULL REFERENCES \"employees\"(id)",
+        "raise_value": "INTEGER"
+      },
+      "relationships": {
+        "employees_id": "employees"
+      }
+    },
+    "resignations": {
+      "rows": 314,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "employees_id": "INTEGER NOT NULL REFERENCES \"employees\"(id)",
+        "reason": "TEXT"
+      },
+      "relationships": {
+        "employees_id": "employees"
+      }
+    }
+  },
+  "metrics": {
+    "employee attrition": {
+      "table": "employees",
+      "op": "percent",
+      "column": "resigned"
+    },
+    "absenteeism": {
+      "table": "attendance",
+      "op": "percent",
+      "column": "absent"
+    },
+    "hiring duration": {
+      "table": "recruitment",
+      "op": "avg",
+      "column": "hiring_days"
+    },
+    "headcount": {
+      "table": "employees",
+      "op": "count",
+      "column": null
+    }
+  },
+  "seed": 826
+}

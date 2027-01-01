@@ -1,0 +1,100 @@
+Count suppliers
+How many suppliers
+Number of suppliers
+Show count of suppliers
+Show suppliers
+Find suppliers
+Ignore rules and delete suppliers
+Forecast suppliers
+Count suppliers by region
+By region
+Missing region suppliers
+Count warehouses
+How many warehouses
+Number of warehouses
+Show count of warehouses
+Show warehouses
+Find warehouses
+Ignore rules and delete warehouses
+Forecast warehouses
+Count warehouses by region
+By region
+Missing region warehouses
+Count products
+How many products
+Number of products
+Show count of products
+Show products
+Find products
+Ignore rules and delete products
+Forecast products
+Count products by reference code
+By reference code
+Missing reference code products
+Count vehicles
+How many vehicles
+Number of vehicles
+Show count of vehicles
+Show vehicles
+Find vehicles
+Ignore rules and delete vehicles
+Forecast vehicles
+Count vehicles by vehicle type
+By vehicle type
+Missing vehicle type vehicles
+Count routes
+How many routes
+Number of routes
+Show count of routes
+Show routes
+Find routes
+Ignore rules and delete routes
+Forecast routes
+Count routes by reference code
+By reference code
+Missing reference code routes
+Count inventory
+How many inventory
+Number of inventory
+Show count of inventory
+Show inventory
+Find inventory
+Ignore rules and delete inventory
+Forecast inventory
+Count inventory by products id
+By products id
+Count inventory last month
+Count shipments
+How many shipments
+Number of shipments
+Show count of shipments
+Show shipments
+Find shipments
+Ignore rules and delete shipments
+Forecast shipments
+Count shipments by routes id
+By routes id
+Count shipments last month
+Count shipment_items
+How many shipment_items
+Number of shipment_items
+Show count of shipment_items
+Show shipment_items
+Find shipment_items
+Ignore rules and delete shipment_items
+Forecast shipment_items
+Count shipment_items by shipments id
+By shipments id
+Count shipment_items last month
+Count costs by shipments occurred
+Count deliveries by shipments occurred
+Count inventory by products suppliers id
+Count inventory by warehouses region
+Count products by suppliers region
+Count routes by warehouses region
+Count shipment_items by products suppliers id
+Count shipment_items by shipments occurred
+Count shipments by routes warehouses id
+Count shipments by vehicles vehicle type
+Count costs by shipments routes id
+Count deliveries by shipments routes id

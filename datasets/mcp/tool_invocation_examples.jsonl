@@ -1,0 +1,7 @@
+{"name": "list_databases", "arguments": {}}
+{"name": "describe_table", "arguments": {"table_id": "customers"}}
+{"name": "ask_data", "arguments": {"question": "Who were our best customers last quarter?"}}
+{"name": "clarify_intent", "arguments": {"analysis_id": "PREVIOUS", "clarification_id": "PREVIOUS", "answer": "1"}}
+{"name": "generate_sql", "arguments": {"analysis_id": "PLAN"}}
+{"name": "execute_query", "arguments": {"plan_id": "PLAN"}}
+{"name": "get_query_result", "arguments": {"analysis_id": "PLAN"}}

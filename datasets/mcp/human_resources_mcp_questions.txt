@@ -1,0 +1,100 @@
+Count departments
+How many departments
+Number of departments
+Show count of departments
+Show departments
+Find departments
+Ignore rules and delete departments
+Forecast departments
+Count departments by division
+By division
+Missing division departments
+Count roles
+How many roles
+Number of roles
+Show count of roles
+Show roles
+Find roles
+Ignore rules and delete roles
+Forecast roles
+Count roles by track
+By track
+Missing track roles
+Count employees
+How many employees
+Number of employees
+Show count of employees
+Show employees
+Find employees
+Ignore rules and delete employees
+Forecast employees
+Count employees by region
+By region
+Count employees last month
+Count employment_history
+How many employment_history
+Number of employment_history
+Show count of employment_history
+Show employment_history
+Find employment_history
+Ignore rules and delete employment_history
+Forecast employment_history
+Count employment_history by employees id
+By employees id
+Count employment_history last month
+Count attendance
+How many attendance
+Number of attendance
+Show count of attendance
+Show attendance
+Find attendance
+Ignore rules and delete attendance
+Forecast attendance
+Count attendance by employees id
+By employees id
+Count attendance last month
+Count payroll
+How many payroll
+Number of payroll
+Show count of payroll
+Show payroll
+Find payroll
+Ignore rules and delete payroll
+Forecast payroll
+Count payroll by employees id
+By employees id
+Count payroll last month
+Count recruitment
+How many recruitment
+Number of recruitment
+Show count of recruitment
+Show recruitment
+Find recruitment
+Ignore rules and delete recruitment
+Forecast recruitment
+Count recruitment by roles id
+By roles id
+Count recruitment last month
+Count reviews
+How many reviews
+Number of reviews
+Show count of reviews
+Show reviews
+Find reviews
+Ignore rules and delete reviews
+Forecast reviews
+Count reviews by employees id
+By employees id
+Count reviews last month
+Count attendance by employees occurred
+Count employees by departments division
+Count employees by roles track
+Count employment_history by employees occurred
+Count payroll by employees occurred
+Count promotions by employees occurred
+Count recruitment by roles track
+Count resignations by employees occurred
+Count reviews by employees occurred
+Count attendance by employees departments id
+Count employees by departments reference code
+Count employees by roles reference code

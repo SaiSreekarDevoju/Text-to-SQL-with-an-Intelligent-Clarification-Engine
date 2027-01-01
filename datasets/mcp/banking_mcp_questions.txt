@@ -1,0 +1,100 @@
+Count branches
+How many branches
+Number of branches
+Show count of branches
+Show branches
+Find branches
+Ignore rules and delete branches
+Forecast branches
+Count branches by region
+By region
+Missing region branches
+Count customers
+How many customers
+Number of customers
+Show count of customers
+Show customers
+Find customers
+Ignore rules and delete customers
+Forecast customers
+Count customers by region
+By region
+Missing region customers
+Count accounts
+How many accounts
+Number of accounts
+Show count of accounts
+Show accounts
+Find accounts
+Ignore rules and delete accounts
+Forecast accounts
+Count accounts by region
+By region
+Missing region accounts
+Count transactions
+How many transactions
+Number of transactions
+Show count of transactions
+Show transactions
+Find transactions
+Ignore rules and delete transactions
+Forecast transactions
+Count transactions by payment rail
+By payment rail
+Count transactions last month
+Count loans
+How many loans
+Number of loans
+Show count of loans
+Show loans
+Find loans
+Ignore rules and delete loans
+Forecast loans
+Count loans by accounts id
+By accounts id
+Count loans last month
+Count repayments
+How many repayments
+Number of repayments
+Show count of repayments
+Show repayments
+Find repayments
+Ignore rules and delete repayments
+Forecast repayments
+Count repayments by loans id
+By loans id
+Count repayments last month
+Count cards
+How many cards
+Number of cards
+Show count of cards
+Show cards
+Find cards
+Ignore rules and delete cards
+Forecast cards
+Count cards by card type
+By card type
+Count cards last month
+Count deposits
+How many deposits
+Number of deposits
+Show count of deposits
+Show deposits
+Find deposits
+Ignore rules and delete deposits
+Forecast deposits
+Count deposits by accounts id
+By accounts id
+Count deposits last month
+Count accounts by branches region
+Count accounts by customers region
+Count applications by branches region
+Count applications by customers region
+Count cards by accounts customers id
+Count deposits by accounts customers id
+Count loans by accounts customers id
+Count repayments by loans occurred
+Count transactions by accounts customers id
+Count accounts by branches branch code
+Count accounts by customers risk band
+Count applications by branches branch code

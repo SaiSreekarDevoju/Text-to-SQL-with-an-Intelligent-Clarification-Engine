@@ -1,0 +1,4 @@
+{"source": "retail", "user": "Who were our best customers last quarter?", "expect": "clarification_required", "reply": "Sales", "action": "clarify_intent", "next_step": "Inspect the plan before executing"}
+{"source": "healthcare", "user": "Show appointments", "expect": "clarification_required", "reply": "Count", "action": "clarify_intent", "next_step": "Inspect the plan before executing"}
+{"source": "manufacturing", "user": "How are we doing?", "expect": "clarification_required", "reply": "production yield", "action": "clarify_intent", "next_step": "Inspect the plan before executing"}
+{"source": "banking", "user": "How are we doing?", "expect": "clarification_required", "reply": "loan default rate", "action": "clarify_intent", "next_step": "Inspect the plan before executing"}

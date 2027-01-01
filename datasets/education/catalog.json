@@ -1,0 +1,136 @@
+{
+  "id": "DEMO-005",
+  "industry": "education",
+  "tables": {
+    "students": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "region": "TEXT",
+        "program": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "instructors": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "discipline": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "courses": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "instructors_id": "INTEGER NOT NULL REFERENCES \"instructors\"(id)",
+        "credit_hours": "INTEGER",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {
+        "instructors_id": "instructors"
+      }
+    },
+    "enrollments": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "students_id": "INTEGER NOT NULL REFERENCES \"students\"(id)",
+        "courses_id": "INTEGER NOT NULL REFERENCES \"courses\"(id)",
+        "status": "TEXT",
+        "completed": "INTEGER",
+        "withdrawn": "INTEGER"
+      },
+      "relationships": {
+        "students_id": "students",
+        "courses_id": "courses"
+      }
+    },
+    "assessments": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "enrollments_id": "INTEGER NOT NULL REFERENCES \"enrollments\"(id)",
+        "score": "INTEGER"
+      },
+      "relationships": {
+        "enrollments_id": "enrollments"
+      }
+    },
+    "attendance": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "enrollments_id": "INTEGER NOT NULL REFERENCES \"enrollments\"(id)",
+        "present": "INTEGER"
+      },
+      "relationships": {
+        "enrollments_id": "enrollments"
+      }
+    },
+    "completions": {
+      "rows": 674,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "enrollments_id": "INTEGER NOT NULL REFERENCES \"enrollments\"(id)",
+        "credits": "INTEGER"
+      },
+      "relationships": {
+        "enrollments_id": "enrollments"
+      }
+    },
+    "sessions": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "enrollments_id": "INTEGER NOT NULL REFERENCES \"enrollments\"(id)",
+        "study_minutes": "INTEGER"
+      },
+      "relationships": {
+        "enrollments_id": "enrollments"
+      }
+    },
+    "fees": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "enrollments_id": "INTEGER NOT NULL REFERENCES \"enrollments\"(id)",
+        "tuition": "INTEGER"
+      },
+      "relationships": {
+        "enrollments_id": "enrollments"
+      }
+    }
+  },
+  "metrics": {
+    "completion rate": {
+      "table": "enrollments",
+      "op": "percent",
+      "column": "completed"
+    },
+    "dropout rate": {
+      "table": "enrollments",
+      "op": "percent",
+      "column": "withdrawn"
+    },
+    "attendance rate": {
+      "table": "attendance",
+      "op": "percent",
+      "column": "present"
+    },
+    "average assessment score": {
+      "table": "assessments",
+      "op": "avg",
+      "column": "score"
+    }
+  },
+  "seed": 825
+}

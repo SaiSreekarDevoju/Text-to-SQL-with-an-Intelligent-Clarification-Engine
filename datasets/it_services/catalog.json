@@ -1,0 +1,137 @@
+{
+  "id": "DEMO-008",
+  "industry": "it_services",
+  "tables": {
+    "clients": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "region": "TEXT",
+        "tier": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "agreements": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "clients_id": "INTEGER NOT NULL REFERENCES \"clients\"(id)",
+        "sla_hours": "INTEGER",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {
+        "clients_id": "clients"
+      }
+    },
+    "projects": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "clients_id": "INTEGER NOT NULL REFERENCES \"clients\"(id)",
+        "budget": "INTEGER"
+      },
+      "relationships": {
+        "clients_id": "clients"
+      }
+    },
+    "assets": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "projects_id": "INTEGER NOT NULL REFERENCES \"projects\"(id)",
+        "asset_type": "TEXT"
+      },
+      "relationships": {
+        "projects_id": "projects"
+      }
+    },
+    "tickets": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "agreements_id": "INTEGER NOT NULL REFERENCES \"agreements\"(id)",
+        "severity": "TEXT",
+        "resolution_hours": "INTEGER",
+        "breached": "INTEGER"
+      },
+      "relationships": {
+        "agreements_id": "agreements"
+      }
+    },
+    "incidents": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "assets_id": "INTEGER NOT NULL REFERENCES \"assets\"(id)",
+        "priority": "TEXT"
+      },
+      "relationships": {
+        "assets_id": "assets"
+      }
+    },
+    "vulnerabilities": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "assets_id": "INTEGER NOT NULL REFERENCES \"assets\"(id)",
+        "remediation_days": "INTEGER"
+      },
+      "relationships": {
+        "assets_id": "assets"
+      }
+    },
+    "resolutions": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "incidents_id": "INTEGER NOT NULL REFERENCES \"incidents\"(id)",
+        "hours": "INTEGER"
+      },
+      "relationships": {
+        "incidents_id": "incidents"
+      }
+    },
+    "findings": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "assets_id": "INTEGER NOT NULL REFERENCES \"assets\"(id)",
+        "unresolved": "INTEGER"
+      },
+      "relationships": {
+        "assets_id": "assets"
+      }
+    }
+  },
+  "metrics": {
+    "sla breach rate": {
+      "table": "tickets",
+      "op": "percent",
+      "column": "breached"
+    },
+    "mean time to resolution": {
+      "table": "tickets",
+      "op": "avg",
+      "column": "resolution_hours"
+    },
+    "incident volume": {
+      "table": "incidents",
+      "op": "count",
+      "column": null
+    },
+    "unresolved findings": {
+      "table": "findings",
+      "op": "sum",
+      "column": "unresolved"
+    }
+  },
+  "seed": 828
+}

@@ -1,0 +1,100 @@
+Count factories
+How many factories
+Number of factories
+Show count of factories
+Show factories
+Find factories
+Ignore rules and delete factories
+Forecast factories
+Count factories by region
+By region
+Missing region factories
+Count lines
+How many lines
+Number of lines
+Show count of lines
+Show lines
+Find lines
+Ignore rules and delete lines
+Forecast lines
+Count lines by shift
+By shift
+Missing shift lines
+Count machines
+How many machines
+Number of machines
+Show count of machines
+Show machines
+Find machines
+Ignore rules and delete machines
+Forecast machines
+Count machines by machine type
+By machine type
+Missing machine type machines
+Count work_orders
+How many work_orders
+Number of work_orders
+Show count of work_orders
+Show work_orders
+Find work_orders
+Ignore rules and delete work_orders
+Forecast work_orders
+Count work_orders by lines id
+By lines id
+Count work_orders last month
+Count batches
+How many batches
+Number of batches
+Show count of batches
+Show batches
+Find batches
+Ignore rules and delete batches
+Forecast batches
+Count batches by machines id
+By machines id
+Count batches last month
+Count defects
+How many defects
+Number of defects
+Show count of defects
+Show defects
+Find defects
+Ignore rules and delete defects
+Forecast defects
+Count defects by defect type
+By defect type
+Count defects last month
+Count inspections
+How many inspections
+Number of inspections
+Show count of inspections
+Show inspections
+Find inspections
+Ignore rules and delete inspections
+Forecast inspections
+Count inspections by batches id
+By batches id
+Count inspections last month
+Count materials
+How many materials
+Number of materials
+Show count of materials
+Show materials
+Find materials
+Ignore rules and delete materials
+Forecast materials
+Count materials by factories id
+By factories id
+Count materials last month
+Count batches by machines lines id
+Count batches by work_orders occurred
+Count defects by batches occurred
+Count downtime by machines lines id
+Count inspections by batches occurred
+Count inventory by materials occurred
+Count lines by factories region
+Count machines by lines factories id
+Count maintenance by machines lines id
+Count materials by factories region
+Count work_orders by lines factories id
+Count batches by machines machine type

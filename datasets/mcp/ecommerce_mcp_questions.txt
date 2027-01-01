@@ -1,0 +1,100 @@
+Count customers
+How many customers
+Number of customers
+Show count of customers
+Show customers
+Find customers
+Ignore rules and delete customers
+Forecast customers
+Count customers by region
+By region
+Missing region customers
+Count categories
+How many categories
+Number of categories
+Show count of categories
+Show categories
+Find categories
+Ignore rules and delete categories
+Forecast categories
+Count categories by category
+By category
+Missing category categories
+Count products
+How many products
+Number of products
+Show count of products
+Show products
+Find products
+Ignore rules and delete products
+Forecast products
+Count products by reference code
+By reference code
+Missing reference code products
+Count orders
+How many orders
+Number of orders
+Show count of orders
+Show orders
+Find orders
+Ignore rules and delete orders
+Forecast orders
+Count orders by region
+By region
+Count orders last month
+Count order_items
+How many order_items
+Number of order_items
+Show count of order_items
+Show order_items
+Find order_items
+Ignore rules and delete order_items
+Forecast order_items
+Count order_items by orders id
+By orders id
+Count order_items last month
+Count payments
+How many payments
+Number of payments
+Show count of payments
+Show payments
+Find payments
+Ignore rules and delete payments
+Forecast payments
+Count payments by orders id
+By orders id
+Count payments last month
+Count shipments
+How many shipments
+Number of shipments
+Show count of shipments
+Show shipments
+Find shipments
+Ignore rules and delete shipments
+Forecast shipments
+Count shipments by orders id
+By orders id
+Count shipments last month
+Count returns
+How many returns
+Number of returns
+Show count of returns
+Show returns
+Find returns
+Ignore rules and delete returns
+Forecast returns
+Count returns by reason
+By reason
+Count returns last month
+Count carts by customers region
+Count order_items by orders occurred
+Count order_items by products categories id
+Count orders by customers region
+Count payments by orders occurred
+Count products by categories category
+Count refunds by returns occurred
+Count returns by order_items occurred
+Count reviews by customers region
+Count reviews by products categories id
+Count shipments by orders occurred
+Count carts by customers channel

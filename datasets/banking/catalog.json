@@ -1,0 +1,151 @@
+{
+  "id": "DEMO-001",
+  "industry": "banking",
+  "tables": {
+    "branches": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "region": "TEXT",
+        "branch_code": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "customers": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "region": "TEXT",
+        "risk_band": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "accounts": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "customers_id": "INTEGER NOT NULL REFERENCES \"customers\"(id)",
+        "branches_id": "INTEGER NOT NULL REFERENCES \"branches\"(id)",
+        "region": "TEXT",
+        "account_type": "TEXT",
+        "balance": "INTEGER",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {
+        "customers_id": "customers",
+        "branches_id": "branches"
+      }
+    },
+    "transactions": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "accounts_id": "INTEGER NOT NULL REFERENCES \"accounts\"(id)",
+        "payment_rail": "TEXT",
+        "amount": "INTEGER"
+      },
+      "relationships": {
+        "accounts_id": "accounts"
+      }
+    },
+    "loans": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "accounts_id": "INTEGER NOT NULL REFERENCES \"accounts\"(id)",
+        "principal": "INTEGER",
+        "outstanding": "INTEGER",
+        "term_months": "INTEGER",
+        "defaulted": "INTEGER"
+      },
+      "relationships": {
+        "accounts_id": "accounts"
+      }
+    },
+    "repayments": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "loans_id": "INTEGER NOT NULL REFERENCES \"loans\"(id)",
+        "paid": "INTEGER",
+        "late": "INTEGER"
+      },
+      "relationships": {
+        "loans_id": "loans"
+      }
+    },
+    "cards": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "accounts_id": "INTEGER NOT NULL REFERENCES \"accounts\"(id)",
+        "card_type": "TEXT",
+        "limit_units": "INTEGER"
+      },
+      "relationships": {
+        "accounts_id": "accounts"
+      }
+    },
+    "deposits": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "accounts_id": "INTEGER NOT NULL REFERENCES \"accounts\"(id)",
+        "deposit_value": "INTEGER",
+        "term_days": "INTEGER"
+      },
+      "relationships": {
+        "accounts_id": "accounts"
+      }
+    },
+    "applications": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "customers_id": "INTEGER NOT NULL REFERENCES \"customers\"(id)",
+        "branches_id": "INTEGER NOT NULL REFERENCES \"branches\"(id)",
+        "decision": "TEXT"
+      },
+      "relationships": {
+        "customers_id": "customers",
+        "branches_id": "branches"
+      }
+    }
+  },
+  "metrics": {
+    "loan default rate": {
+      "table": "loans",
+      "op": "percent",
+      "column": "defaulted"
+    },
+    "outstanding loan balance": {
+      "table": "loans",
+      "op": "sum",
+      "column": "outstanding"
+    },
+    "transaction volume": {
+      "table": "transactions",
+      "op": "count",
+      "column": null
+    },
+    "deposit value": {
+      "table": "deposits",
+      "op": "sum",
+      "column": "deposit_value"
+    },
+    "late repayment rate": {
+      "table": "repayments",
+      "op": "percent",
+      "column": "late"
+    }
+  },
+  "seed": 821
+}

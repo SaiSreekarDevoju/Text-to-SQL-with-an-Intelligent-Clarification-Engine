@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: intentsql
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /readyz
+    autoDeployTrigger: off
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: NEON_DATABASE_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ENCRYPTION_SECRET
+        generateValue: true
+      - key: APP_ENV
+        value: production
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: MAIL_DISABLED
+        value: "true"
+      - key: REQUIRE_WORKER
+        value: "true"
+      - key: INITIALIZE_SYNTHETIC_ANALYTICS
+        value: "true"
+      - key: PUBLIC_ORIGIN
+        value: https://intentsql.duckdns.org
+      - key: MCP_AUDIENCE
+        value: https://intentsql.duckdns.org/mcp
+      - key: MCP_ENABLED
+        value: "true"
+      - key: MCP_ALLOW_COMPANY
+        value: "false"

@@ -1,0 +1,150 @@
+{
+  "id": "DEMO-007",
+  "industry": "logistics",
+  "tables": {
+    "suppliers": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "region": "TEXT",
+        "lead_days": "INTEGER",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "warehouses": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "region": "TEXT",
+        "capacity": "INTEGER",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "products": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "suppliers_id": "INTEGER NOT NULL REFERENCES \"suppliers\"(id)",
+        "weight_kg": "INTEGER",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {
+        "suppliers_id": "suppliers"
+      }
+    },
+    "vehicles": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "vehicle_type": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "routes": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "warehouses_id": "INTEGER NOT NULL REFERENCES \"warehouses\"(id)",
+        "distance_km": "INTEGER",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {
+        "warehouses_id": "warehouses"
+      }
+    },
+    "inventory": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "products_id": "INTEGER NOT NULL REFERENCES \"products\"(id)",
+        "warehouses_id": "INTEGER NOT NULL REFERENCES \"warehouses\"(id)",
+        "stock": "INTEGER"
+      },
+      "relationships": {
+        "products_id": "products",
+        "warehouses_id": "warehouses"
+      }
+    },
+    "shipments": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "routes_id": "INTEGER NOT NULL REFERENCES \"routes\"(id)",
+        "vehicles_id": "INTEGER NOT NULL REFERENCES \"vehicles\"(id)",
+        "promised_days": "INTEGER",
+        "transit_days": "INTEGER",
+        "on_time": "INTEGER"
+      },
+      "relationships": {
+        "routes_id": "routes",
+        "vehicles_id": "vehicles"
+      }
+    },
+    "shipment_items": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "shipments_id": "INTEGER NOT NULL REFERENCES \"shipments\"(id)",
+        "products_id": "INTEGER NOT NULL REFERENCES \"products\"(id)",
+        "units": "INTEGER"
+      },
+      "relationships": {
+        "shipments_id": "shipments",
+        "products_id": "products"
+      }
+    },
+    "deliveries": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "shipments_id": "INTEGER NOT NULL REFERENCES \"shipments\"(id)",
+        "delay_days": "INTEGER"
+      },
+      "relationships": {
+        "shipments_id": "shipments"
+      }
+    },
+    "costs": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "shipments_id": "INTEGER NOT NULL REFERENCES \"shipments\"(id)",
+        "freight_cost": "INTEGER"
+      },
+      "relationships": {
+        "shipments_id": "shipments"
+      }
+    }
+  },
+  "metrics": {
+    "on time delivery rate": {
+      "table": "shipments",
+      "op": "percent",
+      "column": "on_time"
+    },
+    "average delivery duration": {
+      "table": "shipments",
+      "op": "avg",
+      "column": "transit_days"
+    },
+    "transportation cost": {
+      "table": "costs",
+      "op": "sum",
+      "column": "freight_cost"
+    },
+    "shipment delays": {
+      "table": "deliveries",
+      "op": "avg",
+      "column": "delay_days"
+    }
+  },
+  "seed": 827
+}

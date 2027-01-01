@@ -1,0 +1,8 @@
+{
+  "client": "Python MCP SDK 1.30",
+  "transports": [
+    "stdio",
+    "Streamable HTTP"
+  ],
+  "command": "python scripts/verify_mcp.py"
+}

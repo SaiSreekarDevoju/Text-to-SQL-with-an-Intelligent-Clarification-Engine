@@ -1,0 +1,155 @@
+{
+  "id": "DEMO-010",
+  "industry": "fintech",
+  "tables": {
+    "merchants": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "region": "TEXT",
+        "segment": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "customers": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "region": "TEXT",
+        "risk_band": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "methods": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "rail": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "transactions": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "merchants_id": "INTEGER NOT NULL REFERENCES \"merchants\"(id)",
+        "customers_id": "INTEGER NOT NULL REFERENCES \"customers\"(id)",
+        "methods_id": "INTEGER NOT NULL REFERENCES \"methods\"(id)",
+        "amount": "INTEGER",
+        "successful": "INTEGER",
+        "disputed": "INTEGER",
+        "charged_back": "INTEGER"
+      },
+      "relationships": {
+        "merchants_id": "merchants",
+        "customers_id": "customers",
+        "methods_id": "methods"
+      }
+    },
+    "settlements": {
+      "rows": 1768,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "transactions_id": "INTEGER NOT NULL REFERENCES \"transactions\"(id)",
+        "settlement_days": "INTEGER",
+        "settled": "INTEGER"
+      },
+      "relationships": {
+        "transactions_id": "transactions"
+      }
+    },
+    "disputes": {
+      "rows": 201,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "transactions_id": "INTEGER NOT NULL REFERENCES \"transactions\"(id)",
+        "reason": "TEXT"
+      },
+      "relationships": {
+        "transactions_id": "transactions"
+      }
+    },
+    "refunds": {
+      "rows": 160,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "transactions_id": "INTEGER NOT NULL REFERENCES \"transactions\"(id)",
+        "refunded": "INTEGER"
+      },
+      "relationships": {
+        "transactions_id": "transactions"
+      }
+    },
+    "chargebacks": {
+      "rows": 113,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "disputes_id": "INTEGER NOT NULL REFERENCES \"disputes\"(id)",
+        "chargeback": "INTEGER"
+      },
+      "relationships": {
+        "disputes_id": "disputes"
+      }
+    },
+    "failures": {
+      "rows": 232,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "transactions_id": "INTEGER NOT NULL REFERENCES \"transactions\"(id)",
+        "reason": "TEXT"
+      },
+      "relationships": {
+        "transactions_id": "transactions"
+      }
+    },
+    "risk_events": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "transactions_id": "INTEGER NOT NULL REFERENCES \"transactions\"(id)",
+        "risk_score": "INTEGER"
+      },
+      "relationships": {
+        "transactions_id": "transactions"
+      }
+    }
+  },
+  "metrics": {
+    "payment success rate": {
+      "table": "transactions",
+      "op": "percent",
+      "column": "successful"
+    },
+    "dispute rate": {
+      "table": "transactions",
+      "op": "percent",
+      "column": "disputed"
+    },
+    "chargeback rate": {
+      "table": "transactions",
+      "op": "percent",
+      "column": "charged_back"
+    },
+    "settlement duration": {
+      "table": "settlements",
+      "op": "avg",
+      "column": "settlement_days"
+    },
+    "transaction volume": {
+      "table": "transactions",
+      "op": "count",
+      "column": null
+    }
+  },
+  "seed": 830
+}

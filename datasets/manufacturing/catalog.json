@@ -1,0 +1,166 @@
+{
+  "id": "DEMO-004",
+  "industry": "manufacturing",
+  "tables": {
+    "factories": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "region": "TEXT",
+        "capacity": "INTEGER",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "lines": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "factories_id": "INTEGER NOT NULL REFERENCES \"factories\"(id)",
+        "shift": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {
+        "factories_id": "factories"
+      }
+    },
+    "machines": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "lines_id": "INTEGER NOT NULL REFERENCES \"lines\"(id)",
+        "machine_type": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {
+        "lines_id": "lines"
+      }
+    },
+    "work_orders": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "lines_id": "INTEGER NOT NULL REFERENCES \"lines\"(id)",
+        "target": "INTEGER"
+      },
+      "relationships": {
+        "lines_id": "lines"
+      }
+    },
+    "batches": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "machines_id": "INTEGER NOT NULL REFERENCES \"machines\"(id)",
+        "work_orders_id": "INTEGER NOT NULL REFERENCES \"work_orders\"(id)",
+        "output": "INTEGER",
+        "rejected": "INTEGER",
+        "accepted": "INTEGER"
+      },
+      "relationships": {
+        "machines_id": "machines",
+        "work_orders_id": "work_orders"
+      }
+    },
+    "defects": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "batches_id": "INTEGER NOT NULL REFERENCES \"batches\"(id)",
+        "defect_type": "TEXT",
+        "defect_count": "INTEGER"
+      },
+      "relationships": {
+        "batches_id": "batches"
+      }
+    },
+    "inspections": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "batches_id": "INTEGER NOT NULL REFERENCES \"batches\"(id)",
+        "sample_size": "INTEGER"
+      },
+      "relationships": {
+        "batches_id": "batches"
+      }
+    },
+    "materials": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "factories_id": "INTEGER NOT NULL REFERENCES \"factories\"(id)",
+        "material_cost": "INTEGER"
+      },
+      "relationships": {
+        "factories_id": "factories"
+      }
+    },
+    "maintenance": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "machines_id": "INTEGER NOT NULL REFERENCES \"machines\"(id)",
+        "repair_cost": "INTEGER"
+      },
+      "relationships": {
+        "machines_id": "machines"
+      }
+    },
+    "downtime": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "machines_id": "INTEGER NOT NULL REFERENCES \"machines\"(id)",
+        "lost_minutes": "INTEGER"
+      },
+      "relationships": {
+        "machines_id": "machines"
+      }
+    },
+    "inventory": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "materials_id": "INTEGER NOT NULL REFERENCES \"materials\"(id)",
+        "available": "INTEGER"
+      },
+      "relationships": {
+        "materials_id": "materials"
+      }
+    }
+  },
+  "metrics": {
+    "production yield": {
+      "table": "batches",
+      "op": "ratio",
+      "column": "accepted",
+      "denominator": "output"
+    },
+    "defect rate": {
+      "table": "batches",
+      "op": "ratio",
+      "column": "rejected",
+      "denominator": "output"
+    },
+    "machine downtime": {
+      "table": "downtime",
+      "op": "sum",
+      "column": "lost_minutes"
+    },
+    "maintenance cost": {
+      "table": "maintenance",
+      "op": "sum",
+      "column": "repair_cost"
+    }
+  },
+  "seed": 824
+}

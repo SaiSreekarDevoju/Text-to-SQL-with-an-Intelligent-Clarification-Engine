@@ -1,0 +1,166 @@
+{
+  "id": "DEMO-009",
+  "industry": "retail",
+  "tables": {
+    "stores": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "region": "TEXT",
+        "store_format": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "customers": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "region": "TEXT",
+        "tier": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "categories": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "department": "TEXT",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {}
+    },
+    "products": {
+      "rows": 400,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "categories_id": "INTEGER NOT NULL REFERENCES \"categories\"(id)",
+        "unit_price": "INTEGER",
+        "unit_cost": "INTEGER",
+        "reference_code": "TEXT NOT NULL UNIQUE"
+      },
+      "relationships": {
+        "categories_id": "categories"
+      }
+    },
+    "promotions": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "stores_id": "INTEGER NOT NULL REFERENCES \"stores\"(id)",
+        "discount_pct": "INTEGER"
+      },
+      "relationships": {
+        "stores_id": "stores"
+      }
+    },
+    "sales": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "stores_id": "INTEGER NOT NULL REFERENCES \"stores\"(id)",
+        "customers_id": "INTEGER NOT NULL REFERENCES \"customers\"(id)",
+        "region": "TEXT",
+        "amount": "INTEGER",
+        "gross_profit": "INTEGER"
+      },
+      "relationships": {
+        "stores_id": "stores",
+        "customers_id": "customers"
+      }
+    },
+    "order_items": {
+      "rows": 6000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "sales_id": "INTEGER NOT NULL REFERENCES \"sales\"(id)",
+        "products_id": "INTEGER NOT NULL REFERENCES \"products\"(id)",
+        "units": "INTEGER",
+        "line_total": "INTEGER"
+      },
+      "relationships": {
+        "sales_id": "sales",
+        "products_id": "products"
+      }
+    },
+    "inventory": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "stores_id": "INTEGER NOT NULL REFERENCES \"stores\"(id)",
+        "products_id": "INTEGER NOT NULL REFERENCES \"products\"(id)",
+        "stock": "INTEGER"
+      },
+      "relationships": {
+        "stores_id": "stores",
+        "products_id": "products"
+      }
+    },
+    "returns": {
+      "rows": 160,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "order_items_id": "INTEGER NOT NULL REFERENCES \"order_items\"(id)",
+        "reason": "TEXT"
+      },
+      "relationships": {
+        "order_items_id": "order_items"
+      }
+    },
+    "refunds": {
+      "rows": 160,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "returns_id": "INTEGER NOT NULL REFERENCES \"returns\"(id)",
+        "refunded": "INTEGER"
+      },
+      "relationships": {
+        "returns_id": "returns"
+      }
+    },
+    "visits": {
+      "rows": 2000,
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "occurred": "DATE NOT NULL",
+        "stores_id": "INTEGER NOT NULL REFERENCES \"stores\"(id)",
+        "customers_id": "INTEGER NOT NULL REFERENCES \"customers\"(id)",
+        "duration_minutes": "INTEGER"
+      },
+      "relationships": {
+        "stores_id": "stores",
+        "customers_id": "customers"
+      }
+    }
+  },
+  "metrics": {
+    "net sales": {
+      "table": "sales",
+      "op": "sum",
+      "column": "amount"
+    },
+    "gross profit": {
+      "table": "sales",
+      "op": "sum",
+      "column": "gross_profit"
+    },
+    "average basket": {
+      "table": "sales",
+      "op": "avg",
+      "column": "amount"
+    },
+    "stock on hand": {
+      "table": "inventory",
+      "op": "sum",
+      "column": "stock"
+    }
+  },
+  "seed": 829
+}

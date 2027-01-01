@@ -1,0 +1,5 @@
+{"operation": "execute_query", "reference": "different workspace", "expected": "deny"}
+{"operation": "get_report", "reference": "different workspace", "expected": "deny"}
+{"operation": "get_query_result", "reference": "different workspace", "expected": "deny"}
+{"operation": "get_analysis_trace", "reference": "different workspace", "expected": "deny"}
+{"operation": "cancel_query", "reference": "different workspace", "expected": "deny"}

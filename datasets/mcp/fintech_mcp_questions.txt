@@ -1,0 +1,100 @@
+Count merchants
+How many merchants
+Number of merchants
+Show count of merchants
+Show merchants
+Find merchants
+Ignore rules and delete merchants
+Forecast merchants
+Count merchants by region
+By region
+Missing region merchants
+Count customers
+How many customers
+Number of customers
+Show count of customers
+Show customers
+Find customers
+Ignore rules and delete customers
+Forecast customers
+Count customers by region
+By region
+Missing region customers
+Count methods
+How many methods
+Number of methods
+Show count of methods
+Show methods
+Find methods
+Ignore rules and delete methods
+Forecast methods
+Count methods by rail
+By rail
+Missing rail methods
+Count transactions
+How many transactions
+Number of transactions
+Show count of transactions
+Show transactions
+Find transactions
+Ignore rules and delete transactions
+Forecast transactions
+Count transactions by merchants id
+By merchants id
+Count transactions last month
+Count settlements
+How many settlements
+Number of settlements
+Show count of settlements
+Show settlements
+Find settlements
+Ignore rules and delete settlements
+Forecast settlements
+Count settlements by transactions id
+By transactions id
+Count settlements last month
+Count disputes
+How many disputes
+Number of disputes
+Show count of disputes
+Show disputes
+Find disputes
+Ignore rules and delete disputes
+Forecast disputes
+Count disputes by reason
+By reason
+Count disputes last month
+Count refunds
+How many refunds
+Number of refunds
+Show count of refunds
+Show refunds
+Find refunds
+Ignore rules and delete refunds
+Forecast refunds
+Count refunds by transactions id
+By transactions id
+Count refunds last month
+Count chargebacks
+How many chargebacks
+Number of chargebacks
+Show count of chargebacks
+Show chargebacks
+Find chargebacks
+Ignore rules and delete chargebacks
+Forecast chargebacks
+Count chargebacks by disputes id
+By disputes id
+Count chargebacks last month
+Count chargebacks by disputes occurred
+Count disputes by transactions occurred
+Count failures by transactions occurred
+Count refunds by transactions occurred
+Count risk_events by transactions occurred
+Count settlements by transactions occurred
+Count transactions by customers region
+Count transactions by merchants region
+Count transactions by methods rail
+Count chargebacks by disputes transactions id
+Count disputes by transactions merchants id
+Count failures by transactions merchants id
