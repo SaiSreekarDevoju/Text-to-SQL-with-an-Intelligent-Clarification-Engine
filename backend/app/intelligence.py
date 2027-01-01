@@ -353,6 +353,18 @@ def interpret(q, tables, prior, metrics, cfg):
         re.I,
     ):
         raise ValueError("This calculation is not supported. No query was run.")
+    if cfg.enable_model and cfg.local_model == "metric-tfidf":
+        from .metric_model import predict
+
+        choices = predict(q, metrics) if not prior else []
+        if not choices:
+            raise ValueError("Please specify a catalog measure and any filters.")
+        return dict(
+            status="needs_clarification",
+            question="Which measure should I calculate across all dates without filters?",
+            choices=choices,
+            replace=True,
+        ), {"provider": "metric-tfidf", "choices": choices}
     if not cfg.enable_model:
         raise ValueError(
             "I could not match every term. Use a table and column from Schema, for example Count orders by region."

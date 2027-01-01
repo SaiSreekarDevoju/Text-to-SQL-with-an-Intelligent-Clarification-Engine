@@ -99,7 +99,12 @@ def routes(app, cfg, store, auth):
                     tables,
                     None,
                     approved,
-                    cfg.model_copy(update={"enable_model": False}),
+                    cfg.model_copy(
+                        update={
+                            "enable_model": cfg.enable_model
+                            and cfg.local_model == "metric-tfidf"
+                        }
+                    ),
                 )[0]
 
             p = analyze(q)

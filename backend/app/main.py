@@ -407,7 +407,10 @@ def create_app(settings=None):
                     raise HTTPException(503, "Worker unavailable")
             return {
                 "status": "ready",
-                "provider_configured": settings.provider == "local"
+                "intent_model": settings.local_model if settings.enable_model else None,
+                "provider_configured": (
+                    settings.provider == "local" and settings.enable_model
+                )
                 or bool(settings.api_key and settings.model),
             }
         except HTTPException:

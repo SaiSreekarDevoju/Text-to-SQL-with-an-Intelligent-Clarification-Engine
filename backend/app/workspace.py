@@ -293,7 +293,10 @@ def routes(app, cfg, store, auth, admin):
     @app.post("/api/register")
     def register(body: Signup, request: Request):
         if cfg.mail_disabled:
-            raise HTTPException(503, "Self-registration requires configured email. Ask your administrator for access.")
+            raise HTTPException(
+                503,
+                "Self-registration requires configured email. Ask your administrator for access.",
+            )
         if cfg.app_env == "production" and not body.email:
             raise HTTPException(403, "Local demo registration only")
         throttle(store(), "register:" + request.client.host)
@@ -716,6 +719,19 @@ def routes(app, cfg, store, auth, admin):
         if not cfg.enable_model or b.source not in industries:
             raise HTTPException(403, "Local AI requires a demo")
         throttle(store(), "model:" + u["id"])
+        if cfg.local_model == "metric-tfidf":
+            from .metric_model import predict
+
+            start = time.monotonic()
+            matches = predict(b.question, business_metrics(b.source))
+            if not matches:
+                raise HTTPException(
+                    422, "No confident suggestion. Try a more specific measure."
+                )
+            return dict(
+                question="What is the " + matches[0] + "?",
+                milliseconds=round(1000 * (time.monotonic() - start), 2),
+            )
         tables = industries[b.source].split()
         named = {
             name
