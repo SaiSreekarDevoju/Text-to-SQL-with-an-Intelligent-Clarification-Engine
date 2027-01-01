@@ -25,7 +25,7 @@ export default function McpCenter() {
     shouldRetryOnError: false,
   });
   const [source, S] = useState("retail"),
-    [name, N] = useState("Local assistant"),
+    [name, N] = useState("Analytics assistant"),
     [scopes, F] = useState([
       "databases:read",
       "schema:read",
@@ -65,7 +65,7 @@ export default function McpCenter() {
   const active = d.clients.filter(
       (x: any) => !x.revoked && x.expires * 1000 > Date.now(),
     ),
-    local = active.filter((x: any) => x.mode === "Local"),
+    local = active.filter((x: any) => x.mode !== "OAuth"),
     selected = local.find((x: any) => x.id === client) || local[0];
   const link = (p: string) => base + (p === "overview" ? "" : "/" + p);
   async function act(fn: () => Promise<void>) {
@@ -95,7 +95,33 @@ export default function McpCenter() {
   const guide = (
     <article>
       <h3>Connect an assistant</h3>
-      <p>
+      {d.machine ? <>
+        <p>Use a confidential service client. Save the ID and secret in your server’s secret manager. Send them with HTTP Basic authentication to the token endpoint.</p>
+        <pre>{new URL(d.endpoint).origin}/api/mcp/token</pre>
+        <p>POST a URL-encoded form with grant_type=client_credentials and resource set to the MCP URL below. Optional scope values are space-separated. Send the access token as a Bearer header. Renew after five minutes or when it expires.</p>
+        <button type="button" disabled={busy} onClick={()=>act(async()=>{
+          const x=await api("mcp/clients",{name:"OAuth connection check",source:"retail",hours:1,consent:true,scopes:["databases:read"]});
+          let count=0;
+          try {
+            const r=await fetch("/api/mcp/token",{method:"POST",credentials:"omit",redirect:"error",headers:{Authorization:"Basic "+btoa(x.id+":"+x.token)},body:new URLSearchParams({grant_type:"client_credentials",resource:d.endpoint})});
+            if(!r.ok) throw new Error("Token exchange failed "+r.status);
+            const t=await r.json();
+            async function rpc(method:string,params:object){
+              const res=await fetch("/mcp",{method:"POST",credentials:"omit",redirect:"error",headers:{"Content-Type":"application/json",Accept:"application/json, text/event-stream",Authorization:"Bearer "+t.access_token},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});
+              if(!res.ok)throw new Error("MCP request failed "+res.status);
+              const data=await res.json();
+              if(!data.result || data.result.isError)throw new Error("MCP failed "+method);
+              return data.result;
+            }
+            await rpc("initialize",{protocolVersion:"2025-06-18",capabilities:{},clientInfo:{name:"IntentSQL verification",version:"1.0"}});
+            count=(await rpc("tools/list",{})).tools.length;
+            await rpc("tools/call",{name:"list_databases",arguments:{}});
+          } finally {
+            await api("mcp/clients/"+x.id,undefined,"DELETE");
+          }
+          M("OAuth verified. "+count+" tools visible. Database listing succeeded. Test grant revoked.");
+        })}>Test OAuth with temporary retail read access</button>
+      </> : <>      <p>
         Start the local application. Create a grant for one source. Store its
         token in your client’s secret manager and pass it as
         INTENTSQL_MCP_TOKEN.
@@ -105,6 +131,7 @@ export default function McpCenter() {
         For Streamable HTTP use the endpoint below and supply the token in the
         Bearer authorization header.
       </p>
+</>}
       <pre>{d.endpoint}</pre>
       <p>
         Call analyze_question first. If clarification is required, show the
@@ -201,7 +228,7 @@ export default function McpCenter() {
                   scopes,
                   consent: true,
                 });
-                K(x.token || "OAuth identity linked");
+                K(d.machine ? "Client ID: "+x.id+"\nClient secret: "+x.token : x.token || "OAuth identity linked");
               });
             }}
           >
@@ -238,7 +265,7 @@ export default function McpCenter() {
                 ))}
               </select>
             </label>
-            {(d.oauth || d.production) && (
+            {(d.oauth || (d.production && !d.machine)) && (
               <>
                 <label>
                   OAuth subject
@@ -298,7 +325,7 @@ export default function McpCenter() {
           <article>
             <h3>Access policy</h3>Company sources{" "}
             {d.company ? "enabled" : "disabled"} · OAuth issuer{" "}
-            {d.oauth ? "configured" : "unconfigured"} · Maximum grant 24 hours
+            {d.machine ? "service clients" : d.oauth ? "configured" : "unconfigured"} · Maximum grant 24 hours
             <p>Deployment settings are managed by the server administrator.</p>
           </article>
           {!d.clients.length && <p>No grants yet.</p>}
@@ -374,7 +401,7 @@ export default function McpCenter() {
       {page === "playground" &&
         (selected ? (
           <article>
-            <h3>Test a local grant</h3>
+            <h3>Test a workspace grant</h3>
             <label>
               Client
               <select
@@ -485,7 +512,7 @@ export default function McpCenter() {
             )}
           </article>
         ) : (
-          <Link href={link("connect")}>Create a local grant to begin →</Link>
+          <Link href={link("connect")}>Create a workspace grant to begin →</Link>
         ))}
     </main>
   );

@@ -6,7 +6,7 @@ import time, secrets, jwt
 from sqlalchemy import Table, Column, String, Text, Float, select, func
 from sqlalchemy.exc import IntegrityError
 from pydantic import Field
-from fastapi import Depends, HTTPException
+from fastapi import Request, Depends, HTTPException
 from app.domain import Strict
 from app.accounts import identity
 from app.store import m, users, uid, dump, load, token_hash
@@ -78,8 +78,52 @@ def jwks(url):
     return jwt.PyJWKClient(url, timeout=5, lifespan=300)
 
 
-def authenticate(s, cfg, token):
+def managed(cfg):
+    return (
+        cfg.app_env == "production"
+        and cfg.render_host(cfg.render_external_hostname)
+        and not cfg.mcp_issuer
+        and not cfg.mcp_jwks_url
+        and bool(cfg.data_key)
+    )
+
+
+def origin(cfg, r):
+    host = r.url.hostname
+    if cfg.render_host(host):
+        return "https://" + host
+    if cfg.public_origin == "https://" + str(host):
+        return cfg.public_origin
+    raise HTTPException(400, "Invalid resource host")
+
+
+def signing_key(cfg):
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+
+    return HKDF(
+        algorithm=hashes.SHA256(), length=32, salt=None, info=b"intentsql/mcp/oauth/v1"
+    ).derive(cfg.data_key.encode())
+
+
+def authenticate(s, cfg, token, issuer=None):
     require(token and len(token) < 8192)
+    if managed(cfg):
+        require(issuer)
+        claims = jwt.decode(
+            token,
+            signing_key(cfg),
+            algorithms=["HS256"],
+            issuer=issuer,
+            audience=issuer + "/mcp",
+            options={"require": ["sub", "iss", "aud", "iat", "exp", "scope"]},
+        )
+        g = current(s, cfg, claims["sub"], claims["scope"].split())
+        require(
+            g["oauth_id"] == g["id"] and not g["subject"] and g["source"] in industries
+        )
+        g["expires"] = min(g["expires"], claims["exp"])
+        return g
     if token.startswith("isql_"):
         require(cfg.app_env != "production")
         row = s.one(grants, grants.c.digest == token_hash(token))
@@ -149,8 +193,11 @@ def provision(s, cfg, u, body):
         or set(body.scopes) - GROUPS.keys()
     ):
         raise HTTPException(403, "Source, consent or scope unavailable")
+    machine = managed(cfg)
+    if machine and (body.source not in industries or body.subject or body.oauth_id):
+        raise HTTPException(403, "Service clients require a demo source")
     if bool(body.subject) != bool(body.oauth_id) or (
-        cfg.app_env == "production" and not body.subject
+        cfg.app_env == "production" and not body.subject and not machine
     ):
         raise HTTPException(
             422, "Provide the issuer subject and registered OAuth client ID"
@@ -162,6 +209,8 @@ def provision(s, cfg, u, body):
         raise HTTPException(422, "Configure the TLS issuer, keys and audience first")
     token = None if body.subject else "isql_" + secrets.token_urlsafe(36)
     key = uid()
+    if machine:
+        token = secrets.token_urlsafe(40)
     expires = time.time() + body.hours * 3600
     try:
         s.insert(
@@ -175,7 +224,7 @@ def provision(s, cfg, u, body):
             created=time.time(),
             expires=expires,
             subject=body.subject or None,
-            oauth_id=body.oauth_id or None,
+            oauth_id=key if machine else body.oauth_id or None,
             digest=token_hash(token) if token else None,
         )
     except IntegrityError:
@@ -189,7 +238,7 @@ def management(app, cfg, store, auth, admin):
     from importlib.metadata import version
 
     @app.get("/api/mcp/overview")
-    def overview(operator: bool = False, u=Depends(auth)):
+    def overview(request: Request, operator: bool = False, u=Depends(auth)):
         if operator and not u["operator"]:
             raise HTTPException(403, "Operator MFA required")
         g = select(grants)
@@ -204,7 +253,14 @@ def management(app, cfg, store, auth, admin):
                 for k, v in x.items()
                 if k in ("id", "name", "source", "created", "expires", "revoked")
             }
-            | dict(scopes=load(x["scopes"]), mode="OAuth" if x["subject"] else "Local")
+            | dict(
+                scopes=load(x["scopes"]),
+                mode="Service"
+                if x["oauth_id"] == x["id"]
+                else "OAuth"
+                if x["subject"]
+                else "Local",
+            )
             for x in records
         ]
         return dict(
@@ -213,7 +269,10 @@ def management(app, cfg, store, auth, admin):
             version=VERSION,
             protocols=SUPPORTED_PROTOCOL_VERSIONS,
             sdk=version("mcp"),
-            endpoint=cfg.mcp_audience or "http://localhost:8000/mcp",
+            machine=managed(cfg),
+            endpoint=origin(cfg, request) + "/mcp"
+            if managed(cfg)
+            else cfg.mcp_audience or "http://localhost:8000/mcp",
             scopes=list(GROUPS),
             clients=clients,
             oauth=bool(cfg.mcp_issuer),

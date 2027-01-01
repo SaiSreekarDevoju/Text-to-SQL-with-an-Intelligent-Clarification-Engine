@@ -9,12 +9,15 @@ from mcp.server.lowlevel import Server
 from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
 from mcp import types as t
 from . import VERSION
-from .access import management, authenticate, require, current
+from .access import managed, origin, management, authenticate, require, current
 from .catalogue import tool, NEEDS, PROMPTS, GROUPS
 from .engine import invoke
 
 
 def install(app, cfg, store, auth, admin):
+    from .machine import install_tokens
+
+    install_tokens(app, cfg, store)
     management(app, cfg, store, auth, admin)
     server = Server(
         "IntentSQL MCP Server",
@@ -136,10 +139,17 @@ def install(app, cfg, store, auth, admin):
 
     @app.get("/.well-known/oauth-protected-resource/mcp")
     @app.get("/.well-known/oauth-protected-resource")
-    def metadata():
+    def metadata(request: Request):
+        base = origin(cfg, request) if managed(cfg) else None
         return dict(
-            resource=cfg.mcp_audience or "http://localhost:8000/mcp",
-            authorization_servers=[cfg.mcp_issuer] if cfg.mcp_issuer else [],
+            resource=base + "/mcp"
+            if base
+            else cfg.mcp_audience or "http://localhost:8000/mcp",
+            authorization_servers=[base]
+            if base
+            else [cfg.mcp_issuer]
+            if cfg.mcp_issuer
+            else [],
             scopes_supported=list(GROUPS),
             bearer_methods_supported=["header"],
         )
@@ -167,20 +177,30 @@ def install(app, cfg, store, auth, admin):
             if cfg.render_host(r.url.hostname):
                 hosts.add(r.url.hostname)
             if r.url.hostname not in hosts or not cfg.allowed_origin(
-                r.url.hostname, r.headers.get("origin"), cfg.mcp_origin or cfg.public_origin
+                r.url.hostname,
+                r.headers.get("origin"),
+                cfg.mcp_origin or cfg.public_origin,
             ):
                 return await Response(status_code=403)(scope, receive, send)
             try:
                 header = r.headers.get("authorization", "")
                 require(header.startswith("Bearer "))
                 scope["grant"] = await run_in_threadpool(
-                    authenticate, store(), cfg, header[7:]
+                    authenticate,
+                    store(),
+                    cfg,
+                    header[7:],
+                    origin(cfg, r) if managed(cfg) else None,
                 )
             except Exception:
                 base = (
-                    audience.scheme + "://" + audience.netloc
-                    if audience.hostname
-                    else "http://localhost:8000"
+                    origin(cfg, r)
+                    if managed(cfg)
+                    else (
+                        audience.scheme + "://" + audience.netloc
+                        if audience.hostname
+                        else "http://localhost:8000"
+                    )
                 )
                 return await Response(
                     status_code=401,
